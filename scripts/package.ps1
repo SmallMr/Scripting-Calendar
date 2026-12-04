@@ -12,6 +12,7 @@ $files = @(
   'core/dateUtils.ts',
   'core/holidays.ts',
   'core/monthState.ts',
+  'core/selection.ts',
   'core/settings.ts',
   'ui/calendarWidget.tsx',
   'ui/theme.ts',
