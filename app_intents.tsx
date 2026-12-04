@@ -8,7 +8,12 @@ import {
   shiftMonthCursor,
   writeMonthCursor
 } from './core/monthState'
-import { clearSelection, writeSelection } from './core/selection'
+import {
+  clearSelection,
+  isSelectionActive,
+  readSelection,
+  writeSelection
+} from './core/selection'
 
 export const MoveMonthIntent = AppIntentManager.register<{ delta: number }>({
   name: 'CalendarMoveMonth',
@@ -34,6 +39,12 @@ export const SelectDateIntent = AppIntentManager.register<{ key: string }>({
   name: 'CalendarSelectDate',
   protocol: AppIntentProtocol.AppIntent,
   perform: async ({ key }) => {
+    const current = readSelection()
+    if (current && current.key === key && isSelectionActive(current)) {
+      clearSelection()
+      Widget.reloadAll()
+      return
+    }
     const [year, month] = key.split('-').map(Number)
     const now = new Date()
     if (year === now.getFullYear() && month === now.getMonth() + 1) {
