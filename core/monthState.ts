@@ -8,7 +8,7 @@ export type MonthInfo = {
   at: number
 }
 
-export const MONTH_TTL = 2 * 60 * 1000
+export const MONTH_TTL = 60 * 1000
 
 const MONTH_KEY = 'calendar-month-cursor'
 
@@ -50,7 +50,11 @@ export function readMonthCursor(): MonthCursor | null {
 
 export function writeMonthCursor(cursor: MonthCursor) {
   if (!isValidCursor(cursor)) return
-  Storage.set<MonthInfo>(MONTH_KEY, { cursor, at: Date.now() })
+  Storage.set(MONTH_KEY, {
+    year: cursor.year,
+    month: cursor.month,
+    at: Date.now()
+  })
 }
 
 export function resetMonthCursor() {

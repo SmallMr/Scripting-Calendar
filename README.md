@@ -2,7 +2,7 @@
 
 Scripting 桌面日历小组件：公历、农历、节气与节日、休息日和补班日。
 
-当前版本：`1.1.0`（打开脚本直接进入设置页，「外观」分组标题显示 `外观 · v1.1.0`）。
+当前版本：`1.1.1`（打开脚本直接进入设置页，「外观」分组标题显示 `外观 · v1.1.1`）。
 
 ## 只有一个脚本
 
@@ -14,7 +14,7 @@ Scripting 桌面日历小组件：公历、农历、节气与节日、休息日�
 1. 在 Scripting 里打开已安装的「日历」脚本。
 2. 进入该脚本的设置，把「远程来源」设为 `https://github.com/SmallMr/Scripting-Calendar`。
 3. 点「检查更新」并等待文件替换完成，然后重新打开脚本。
-4. 看到「外观 · v1.1.0」即表示已更新到这个版本。
+4. 看到「外观 · v1.1.1」即表示已更新到这个版本。
 
 ### 首次安装
 
@@ -39,7 +39,7 @@ Scripting 桌面日历小组件：公历、农历、节气与节日、休息日�
 - 法定节假日休息日右上角显示「休」，补班日右上角显示「班」；普通周末不加标记。
 - 今天用红色胶囊同时圈住公历日期和农历日期。
 - 点击任意日期后，该日期用蓝色胶囊高亮，底部信息切换到该日期；20 秒后自动恢复。
-- 翻到其他月份后，2 分钟内会自动回到当前月份。
+- 翻到其他月份后，1 分钟内会自动回到当前月份。
 - 节气、传统节日使用淡雾蓝，不抢主日期层级。
 - 大号组件的比例按约 `338 × 354` 的桌面尺寸设计，并随实际组件宽度等比缩放。
 
@@ -104,9 +104,9 @@ npm run package
 需要留档某个版本时，打 tag 并建 Release，把当次的包作为 Release 附件上传（附件可以命名为 `Scripting-Calendar-X.Y.Z.scripting`，不入库）：
 
 ```powershell
-git tag v1.1.0
-git push origin v1.1.0
-gh release create v1.1.0 Scripting-Calendar.scripting#Scripting-Calendar-1.1.0.scripting
+git tag v1.1.1
+git push origin v1.1.1
+gh release create v1.1.1 Scripting-Calendar.scripting#Scripting-Calendar-1.1.1.scripting
 ```
 
 `script.json` 里的 `version` 与 tag 保持一致，方便对照。
