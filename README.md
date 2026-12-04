@@ -2,7 +2,7 @@
 
 Scripting 桌面日历小组件：公历、农历、节气与节日、休息日和补班日。
 
-当前版本：`1.1.1`（打开脚本直接进入设置页，「外观」分组标题显示 `外观 · v1.1.1`）。
+当前版本：`1.2.0`（打开脚本直接进入设置页，「外观」分组标题显示 `外观 · v1.2.0`）。
 
 ## 只有一个脚本
 
@@ -14,7 +14,7 @@ Scripting 桌面日历小组件：公历、农历、节气与节日、休息日�
 1. 在 Scripting 里打开已安装的「日历」脚本。
 2. 进入该脚本的设置，把「远程来源」设为 `https://github.com/SmallMr/Scripting-Calendar`。
 3. 点「检查更新」并等待文件替换完成，然后重新打开脚本。
-4. 看到「外观 · v1.1.1」即表示已更新到这个版本。
+4. 看到「外观 · v1.2.0」即表示已更新到这个版本。
 
 ### 首次安装
 
@@ -101,12 +101,12 @@ npm run package
 
 仓库里只保留一个 `Scripting-Calendar.scripting`，每次打包直接覆盖它；不再往仓库提交带版本号的文件。
 
-需要留档某个版本时，打 tag 并建 Release，把当次的包作为 Release 附件上传（附件可以命名为 `Scripting-Calendar-X.Y.Z.scripting`，不入库）：
+需要留档某个版本时，打 tag 并建 Release，把当次的包作为 Release 附件上传。附件统一叫 `Scripting-Calendar.scripting`，版本号只出现在 tag 上，下载路径里只有一个版本号：
 
 ```powershell
-git tag v1.1.1
-git push origin v1.1.1
-gh release create v1.1.1 Scripting-Calendar.scripting#Scripting-Calendar-1.1.1.scripting
+git tag v1.2.0
+git push origin v1.2.0
+gh release create v1.2.0 Scripting-Calendar.scripting
 ```
 
 `script.json` 里的 `version` 与 tag 保持一致，方便对照。
