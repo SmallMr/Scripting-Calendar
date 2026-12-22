@@ -136,7 +136,7 @@ function DayCell({
               foregroundStyle="rgba(255,255,255,0.78)"
               lineLimit={1}
             >
-              {lunarLabel}
+              {subline}
             </Text>
           </VStack>
         </ZStack>
