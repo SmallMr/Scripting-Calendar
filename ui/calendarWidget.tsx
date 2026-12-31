@@ -23,7 +23,6 @@ import {
 } from '../core/calendar'
 import type { CalendarCell } from '../core/calendar'
 import type { HolidayYearData } from '../core/holidays'
-import { DARK_BACKGROUND } from '../core/settings'
 import type { CalendarSettings } from '../core/settings'
 import type { MonthCursor } from '../core/monthState'
 import { dateFromKey } from '../core/selection'
@@ -198,13 +197,14 @@ export function CalendarWidget({
   const year = cursor?.year ?? now.getFullYear()
   const month = cursor?.month ?? now.getMonth() + 1
   const followSystemDark = settings.followSystemDark !== false
-  const selectedPalette = paletteFor(settings.background)
+  const lightPalette = paletteFor(settings.background)
+  const darkPalette = paletteFor(settings.darkBackground)
   const background: CalendarColor = followSystemDark
-    ? { light: settings.background, dark: DARK_BACKGROUND }
+    ? { light: settings.background, dark: settings.darkBackground }
     : settings.background
   const palette = followSystemDark
-    ? adaptivePalette(selectedPalette, paletteFor(DARK_BACKGROUND))
-    : selectedPalette
+    ? adaptivePalette(lightPalette, darkPalette)
+    : lightPalette
   const display = Widget.displaySize ?? { width: 338, height: 354 }
   const width = display.width || 338
   const height = display.height || 354
